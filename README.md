@@ -8,7 +8,9 @@ A portal where business customers see their own orders and delivery dates and re
 
 ## Demo
 
-![The order list while the ERP is down: every order is a carriage on a rail, and a notice says how old the data is](docs/images/orders-erp-down.png)
+[![The order list while the ERP is down: every order is a carriage on a rail, and a notice says how old the data is](docs/images/orders-erp-down.png)](docs/demo.mp4)
+
+**[Watch the demo (1 min 54 s)](docs/demo.mp4).** A date moves in the ERP, the ERP goes away and comes back, a lost answer does not make a second request, another company gets nowhere, and two colleagues work on one request. Recorded in the real portal; three waits are shortened ([how it was recorded](docs/demo_video_script.md)).
 
 The supplier in this demo makes linear guides, so an order is drawn as a carriage on a rail. It stands on the confirmed day, the black mark is the day the customer asked for, and red is the distance between them.
 
@@ -152,7 +154,7 @@ src/ErpStandIn    the ERP's two OData V2 services, and the switches for the demo
 web               Vue and TypeScript, browser tests in web/e2e
 tests             .NET tests
 tools             the SDK in a container, the ERP's part in the demo, measuring, breaking rules, screenshots
-docs              the OData subset, images
+docs              the OData subset, the video and how it was made, images
 ```
 
 ## License
