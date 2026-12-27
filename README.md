@@ -1,5 +1,7 @@
 # Customer portal
 
+[![tests](https://github.com/ethanzaidev-collab/customer-portal-dotnet/actions/workflows/tests.yml/badge.svg)](https://github.com/ethanzaidev-collab/customer-portal-dotnet/actions/workflows/tests.yml)
+
 A portal where business customers see their own orders and delivery dates and report problems, and where support works on them. Orders come from an ERP over OData. The portal keeps working when the ERP is slow or down, and says how old the data is. C#, ASP.NET Core 10, EF Core, PostgreSQL, TypeScript and Vue.
 
 > *This is a personal demo project on synthetic data.* **It has never been connected to a real SAP system.** The ERP is a stand-in written for it, after the names and types SAP publishes for two of its OData services. What was run is under [Results](#results), what was not under [Known limits](#known-limits). There is no AI in it.
@@ -96,7 +98,7 @@ Nothing. There is no model.
 You need Docker with Compose. No .NET, no Node.
 
 ```
-git clone <this repository>
+git clone https://github.com/ethanzaidev-collab/customer-portal-dotnet.git
 cd customer-portal-dotnet
 docker compose up --build --wait
 ```

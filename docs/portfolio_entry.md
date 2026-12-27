@@ -39,5 +39,6 @@ Also true: Entity Framework Core, OData, Docker. Pick the closest names the form
 1. Cover image: `docs/images/orders-erp-down.png` (every order as a carriage on a rail, while the ERP is down)
 2. `docs/images/conflict.png` (two colleagues, one request)
 3. `docs/images/order.png` (an order and what changed)
+4. Link: https://github.com/ethanzaidev-collab/customer-portal-dotnet
 
 All are 2880x1800, taken from the running system with `tools/screenshots.sh`. The companies and people in them are invented.
