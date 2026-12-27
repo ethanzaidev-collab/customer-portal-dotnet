@@ -8,6 +8,9 @@ trap 'dc down -v >/dev/null 2>&1' EXIT
 trap 'exit 130' INT TERM
 dc down -v >/dev/null 2>&1
 dc up --build --wait --quiet-pull >/dev/null
-cd web
-[ -d node_modules ] || npm ci --no-fund --no-audit
-npx playwright test "$@"
+# In a subshell: the cleanup needs the compose files of this folder.
+(
+  cd web
+  [ -d node_modules ] || npm ci --no-fund --no-audit
+  npx playwright test "$@"
+)
