@@ -1,0 +1,49 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  dotnet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Formatting
+        run: tools/dotnet.sh format --verify-no-changes
+      - name: Tests
+        run: ./test.sh
+
+  page:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Lint, types, unit tests
+        working-directory: web
+        run: |
+          npm ci
+          npm run lint
+          npm run build
+          npm test
+      - name: The whole system in Chrome
+        run: ./e2e.sh
+
+  broken-on-purpose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        rules: ["isolation", "access", "requests", "sync", "numbers", "progress"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Break each rule once, the tests must notice
+        run: python3 tools/mutants.py "${{ matrix.rules }}:"

@@ -1,0 +1,10 @@
+**/bin
+**/obj
+**/node_modules
+**/dist
+.cache
+.git
+.env
+docs
+var
+src/Portal/wwwroot

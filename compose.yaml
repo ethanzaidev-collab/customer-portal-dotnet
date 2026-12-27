@@ -1,0 +1,78 @@
+# docker compose up --build --wait     then open http://localhost:8350
+name: customer-portal-dotnet
+
+x-health: &health
+  interval: 2s
+  timeout: 3s
+  retries: 30
+
+services:
+  db:
+    image: postgres:17
+    container_name: customer-portal-dotnet-db
+    environment:
+      POSTGRES_USER: portal_owner
+      POSTGRES_DB: portal
+      POSTGRES_PASSWORD: ${DB_OWNER_PASSWORD:-local-demo-only}
+    ports: ["127.0.0.1:${DB_PORT:-8352}:5432"]
+    volumes: ["db:/var/lib/postgresql/data"]
+    healthcheck:
+      <<: *health
+      test: ["CMD", "pg_isready", "-q", "-h", "127.0.0.1", "-U", "portal_owner", "-d", "portal"]
+
+  # Runs once and ends: tables, rules and demo accounts. Only this step has the owner's password.
+  migrate:
+    build: { context: ., target: portal }
+    image: customer-portal-dotnet-portal
+    container_name: customer-portal-dotnet-migrate
+    command: ["migrate"]
+    environment:
+      ConnectionStrings__Owner: Host=db;Database=portal;Username=portal_owner;GSS Encryption Mode=Disable;Password=${DB_OWNER_PASSWORD:-local-demo-only}
+      AppPassword: ${DB_APP_PASSWORD:-local-demo-only}
+      Demo: "true"
+    depends_on:
+      db: { condition: service_healthy }
+
+  portal:
+    build: { context: ., target: portal }
+    image: customer-portal-dotnet-portal
+    container_name: customer-portal-dotnet-portal
+    environment:
+      ConnectionStrings__Portal: Host=db;Database=portal;Username=portal_app;GSS Encryption Mode=Disable;Password=${DB_APP_PASSWORD:-local-demo-only}
+      Erp__BaseUrl: http://erp:8080
+      Erp__User: PORTAL_READER
+      Erp__Password: ${ERP_PASSWORD:-local-demo-only}
+      Erp__SyncEverySeconds: ${SYNC_EVERY_SECONDS:-15}
+      Erp__StaleAfterSeconds: ${STALE_AFTER_SECONDS:-60}
+      KeyFolder: /keys
+      Demo: "true"
+    ports: ["127.0.0.1:${PORTAL_PORT:-8350}:8080"]
+    volumes: ["keys:/keys"]
+    # Deliberately does not wait for the ERP. The portal has to work without it.
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    healthcheck:
+      <<: *health
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8080 && printf 'GET /health HTTP/1.0\\r\\n\\r\\n' >&3 && grep -q '200 OK' <&3"]
+
+  erp:
+    build: { context: ., target: erp }
+    image: customer-portal-dotnet-erp
+    container_name: customer-portal-dotnet-erp
+    environment:
+      ERP_USER: PORTAL_READER
+      ERP_PASSWORD: ${ERP_PASSWORD:-local-demo-only}
+      ERP_DATA_FILE: /data/erp.json
+    ports: ["127.0.0.1:${ERP_PORT:-8351}:8080"]
+    volumes: ["erp:/data"]
+    healthcheck:
+      <<: *health
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8080 && printf 'GET /health HTTP/1.0\\r\\n\\r\\n' >&3 && grep -q '200 OK' <&3"]
+
+volumes:
+  db: { name: customer-portal-dotnet-db }
+  keys: { name: customer-portal-dotnet-keys }
+  erp: { name: customer-portal-dotnet-erp }
+
+networks:
+  default: { name: customer-portal-dotnet }

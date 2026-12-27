@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/Portal/Portal.csproj" />
+  <Project Path="src/ErpStandIn/ErpStandIn.csproj" />
+  <Project Path="tests/Portal.Tests/Portal.Tests.csproj" />
+</Solution>

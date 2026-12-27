@@ -1,0 +1,19 @@
+# A second, throwaway copy of everything for the browser tests, next to a running demo. See e2e.sh.
+name: customer-portal-dotnet-e2e
+services:
+  db:
+    container_name: customer-portal-dotnet-e2e-db
+  migrate:
+    container_name: customer-portal-dotnet-e2e-migrate
+  portal:
+    container_name: customer-portal-dotnet-e2e-portal
+    environment:
+      SignIn__TriesPerMinute: "500"
+  erp:
+    container_name: customer-portal-dotnet-e2e-erp
+volumes:
+  db: { name: customer-portal-dotnet-e2e-db }
+  keys: { name: customer-portal-dotnet-e2e-keys }
+  erp: { name: customer-portal-dotnet-e2e-erp }
+networks:
+  default: { name: customer-portal-dotnet-e2e }

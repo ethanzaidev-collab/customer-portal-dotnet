@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written for the stand-in. Only the part of the service that the portal reads; names, types and lengths as published by SAP. -->
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata">
+  <edmx:DataServices m:DataServiceVersion="2.0">
+    <Schema Namespace="API_OUTBOUND_DELIVERY_SRV" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+      <EntityType Name="A_OutbDeliveryHeaderType">
+        <Key>
+          <PropertyRef Name="DeliveryDocument"/>
+        </Key>
+        <Property Name="DeliveryDocument" Type="Edm.String" Nullable="false" MaxLength="10"/>
+        <Property Name="SoldToParty" Type="Edm.String" MaxLength="10"/>
+        <Property Name="PlannedGoodsIssueDate" Type="Edm.DateTime" Precision="0"/>
+        <Property Name="DeliveryDate" Type="Edm.DateTime" Precision="0"/>
+        <Property Name="ActualGoodsMovementDate" Type="Edm.DateTime" Precision="0"/>
+        <Property Name="OverallGoodsMovementStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="OverallProofOfDeliveryStatus" Type="Edm.String" MaxLength="1"/>
+        <Property Name="ProofOfDeliveryDate" Type="Edm.DateTime" Precision="0"/>
+        <Property Name="LastChangeDate" Type="Edm.DateTime" Precision="0"/>
+        <NavigationProperty Name="to_DeliveryDocumentItem" Relationship="API_OUTBOUND_DELIVERY_SRV.assoc_to_DeliveryDocumentItem" FromRole="From_to_DeliveryDocumentItem" ToRole="To_to_DeliveryDocumentItem"/>
+      </EntityType>
+      <EntityType Name="A_OutbDeliveryItemType">
+        <Key>
+          <PropertyRef Name="DeliveryDocument"/>
+          <PropertyRef Name="DeliveryDocumentItem"/>
+        </Key>
+        <Property Name="DeliveryDocument" Type="Edm.String" Nullable="false" MaxLength="10"/>
+        <Property Name="DeliveryDocumentItem" Type="Edm.String" Nullable="false" MaxLength="6"/>
+        <Property Name="ReferenceSDDocument" Type="Edm.String" MaxLength="10"/>
+        <Property Name="ReferenceSDDocumentItem" Type="Edm.String" MaxLength="6"/>
+        <Property Name="Material" Type="Edm.String" MaxLength="40"/>
+        <Property Name="ActualDeliveryQuantity" Type="Edm.Decimal" Precision="15" Scale="3"/>
+        <Property Name="DeliveryQuantityUnit" Type="Edm.String" MaxLength="3"/>
+      </EntityType>
+      <Association Name="assoc_to_DeliveryDocumentItem">
+        <End Type="API_OUTBOUND_DELIVERY_SRV.A_OutbDeliveryHeaderType" Multiplicity="1" Role="From_to_DeliveryDocumentItem"/>
+        <End Type="API_OUTBOUND_DELIVERY_SRV.A_OutbDeliveryItemType" Multiplicity="*" Role="To_to_DeliveryDocumentItem"/>
+      </Association>
+      <EntityContainer Name="API_OUTBOUND_DELIVERY_SRV_Entities" m:IsDefaultEntityContainer="true">
+        <EntitySet Name="A_OutbDeliveryHeader" EntityType="API_OUTBOUND_DELIVERY_SRV.A_OutbDeliveryHeaderType"/>
+        <EntitySet Name="A_OutbDeliveryItem" EntityType="API_OUTBOUND_DELIVERY_SRV.A_OutbDeliveryItemType"/>
+        <AssociationSet Name="set_to_DeliveryDocumentItem" Association="API_OUTBOUND_DELIVERY_SRV.assoc_to_DeliveryDocumentItem">
+          <End EntitySet="A_OutbDeliveryHeader" Role="From_to_DeliveryDocumentItem"/>
+          <End EntitySet="A_OutbDeliveryItem" Role="To_to_DeliveryDocumentItem"/>
+        </AssociationSet>
+      </EntityContainer>
+    </Schema>
+  </edmx:DataServices>
+</edmx:Edmx>

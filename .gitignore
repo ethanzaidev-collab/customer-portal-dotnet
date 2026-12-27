@@ -1,0 +1,24 @@
+# Local working files: never publish these
+AGENTS.md
+CLAUDE.md
+DEV_GUIDE.md
+STATUS.md
+.env
+.env.*
+!.env.example
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+*.log
+
+# Build output and package caches
+bin/
+obj/
+dist/
+.cache/
+src/Portal/wwwroot/
+TestResults/
+web/test-results/
+web/playwright-report/
+var/
