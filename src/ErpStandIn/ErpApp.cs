@@ -183,7 +183,7 @@ public sealed class ErpApp
         }
         catch (NoSuchDocumentException e)
         {
-            return Results.NotFound(e.Message + "\n");
+            return Results.Text(e.Message + "\n", statusCode: 404);
         }
     }
 
